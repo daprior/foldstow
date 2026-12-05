@@ -16,7 +16,7 @@
     "clsx": "^2.1.1",
     "dompurify": "^3.2.6",
     "lucide-react": "^0.560.0",
-    "marked": "^16.0.0",
+    "marked": "^18.4.0",
     "motion": "^12.23.0",
     "radix-ui": "^1.4.3",
     "react": "^19.1.0",
