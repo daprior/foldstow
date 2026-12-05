@@ -31,7 +31,7 @@ ARG VERSION=docker
 RUN CGO_ENABLED=0 GOOS=${TARGETOS:-linux} GOARCH=${TARGETARCH:-amd64} go build -trimpath -ldflags "-s -w -X main.version=${VERSION}" -o /out/foldstow ./cmd/foldstow
 
 # ---- Stage 3: runtime ------------------------------------------------------
-FROM alpine:3.23
+FROM alpine:3.24
 # busybox provides the wget used by the healthcheck.
 RUN apk add --no-cache ca-certificates tzdata \
  && addgroup -g 1000 -S foldstow && adduser -S -u 1000 -G foldstow -h /data foldstow \
