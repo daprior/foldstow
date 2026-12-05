@@ -1,5 +1,8 @@
 # Foldstow
 
+[![CI](https://github.com/daprior/foldstow/actions/workflows/ci.yml/badge.svg)](https://github.com/daprior/foldstow/actions/workflows/ci.yml)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+
 **A self-hosted file browser that feels like Finder.** Point Foldstow at the
 folders on your server and get icon, list and column views, Quick Look on the
 space bar, drag and drop and a keyboard for everything, in any browser. One Go

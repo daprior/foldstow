@@ -1,11 +1,9 @@
 name: CI
 
-# Paused while the repo is private: run it by hand from the Actions tab
-# ("Run workflow"). Restore the push/pull_request triggers when going public:
-#   push:
-#     branches: [main]
-#   pull_request:
 on:
+  push:
+    branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
