@@ -229,11 +229,12 @@ and defaults to serving `/files`.
 
 ## Security
 
-Foldstow serves your files, so run it privately (Tailscale/VPN) or behind a reverse
-proxy with TLS; never expose it to the internet over plain HTTP. User files are
-served with a sandboxing Content-Security-Policy so an uploaded HTML or SVG file
-cannot run script in the app. See [SECURITY.md](SECURITY.md) for the security model
-and how to report a vulnerability privately.
+Foldstow serves your files, so always use HTTPS when it is reachable from the
+internet. Two good setups: keep it private and reach it over Tailscale or a VPN, or
+put it behind a reverse proxy with automatic HTTPS (Caddy, Traefik, nginx) on your
+own domain. Never expose it over plain HTTP. Uploaded HTML and SVG files are served
+in a sandbox, so they cannot run script in the app. See [SECURITY.md](SECURITY.md)
+for the security model and how to report a vulnerability privately.
 
 ## Development
 
