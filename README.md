@@ -1,26 +1,62 @@
 # Foldstow
 
-[![CI](https://github.com/daprior/foldstow/actions/workflows/ci.yml/badge.svg)](https://github.com/daprior/foldstow/actions/workflows/ci.yml)
+**A self-hosted file browser that feels like Finder.** Point Foldstow at the
+folders on your server and get icon, list and column views, Quick Look on the
+space bar, drag and drop and a keyboard for everything, in any browser. One Go
+binary or a small Docker image; no database to set up.
 
-Foldstow is a small, fast, self-hosted web file browser: point it at one or more
-folders and browse, preview, upload, move and download them from any browser.
-A lightweight alternative to FileBrowser Quantum, built for home servers and
-NAS boxes (and Danish file names).
+![Foldstow in icon view with the info panel](docs/screenshots/icons.png)
 
-- Single static binary, web UI embedded
-- Local users with roles and per-folder grants, browser sessions and API tokens
-- Share links (optional password, expiry, download limit) and a per-source trash
-- Multiple "sources" (folders), optionally read-only
-- Thumbnails (JPEG/PNG/GIF/WebP/BMP/TIFF, EXIF-aware), range requests for video
-  seeking, on-the-fly zip download of folders, search
-- Strict path safety: every path is validated in exactly one place
+| Column view | Quick Look |
+|---|---|
+| ![Column view](docs/screenshots/columns.png) | ![Quick Look of a markdown file](docs/screenshots/quicklook.png) |
+
+- **Finder-grade browsing:** icon, list and column views, Quick Look for images,
+  video, audio, PDF, markdown and text, a ⌘K command palette, multi-select,
+  marquee, context menus and keyboard shortcuts for everything.
+- **Your files, your rules:** users with admin and member roles, access per
+  folder (read or read & write, optionally confined to a sub-folder), API tokens.
+- **Sharing:** links with an optional password, expiry and download limit.
+- **Safe by default:** a trash with undo and restore, resumable uploads for
+  large files, strict path handling, sandboxed file previews.
+- **Light on resources:** a single static binary with the web UI embedded,
+  SQLite inside, thumbnails cached on disk. amd64 and arm64 builds (e.g. a
+  Raspberry Pi 4/5).
+- Dark and light themes, works on phones and installs as a home-screen app.
 
 The HTTP API the UI uses is documented in [`docs/API.md`](docs/API.md).
 
 ## Quick start
 
+### Docker Compose (recommended)
+
+```yaml
+services:
+  foldstow:
+    image: ghcr.io/daprior/foldstow:stable
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - /path/to/your/files:/files   # the folder you want to browse
+      - ./data:/data                 # users, shares and thumbnails
+```
+
 ```sh
-go run ./cmd/foldstow serve --source Files=~/Documents
+docker compose up -d
+```
+
+Open `http://<your-server>:8080` and create the first account; it becomes the
+administrator. For safety the setup screen only works from your own network
+(LAN, Tailscale or a VPN). See [Docker](#docker) for more options.
+
+### Binary
+
+Download the archive for your platform from the
+[releases page](https://github.com/daprior/foldstow/releases), unpack it and run:
+
+```sh
+./foldstow serve --source Files=/path/to/your/files
 # → http://localhost:8080
 ```
 
@@ -29,6 +65,18 @@ Several folders, one of them read-only:
 ```sh
 foldstow serve --source Photos=/mnt/photos:ro --source "Holiday photos=/srv/holiday"
 ```
+
+### From source
+
+Requires Go (see `go.mod`), Node.js 22 and pnpm:
+
+```sh
+make web build
+./bin/foldstow serve --source Files=~/Documents
+```
+
+`go run` / `go install` alone build the server without the web UI and show a
+"backend is running" page; build the UI with `make web` first.
 
 `foldstow version` prints the build version. `foldstow serve` is the default command, so
 `foldstow --source Files=/x` also works.
@@ -221,7 +269,7 @@ serves a small "backend is running" placeholder page instead of the UI.
 ## Repository layout
 
 ```
-cmd/foldstow/           CLI entry point (serve, version)
+cmd/foldstow/       CLI entry point (serve, version)
 internal/auth/      Users, grants, sessions, tokens and share links (SQLite), argon2id, auth middleware
 internal/trash/     Per-source .foldstow-trash folder: move, list, restore, purge
 internal/config/    YAML config, env/flag overrides, source id slugs
@@ -231,6 +279,8 @@ internal/api/       chi router implementing docs/API.md (fs, auth, admin, shares
 internal/webui/     Embedded web UI (dist/ from `make web`)
 internal/server/    Wiring, graceful shutdown, startup banner
 docs/API.md         The HTTP API contract
+docs/screenshots/   Screenshots used in this README
+scripts/            Release helpers (third-party license notices)
 testdata/demo/      Demo tree used by `make run` / `make dev-api` (made-up content)
 web/                Frontend (Vite)
 .github/            CI, release (GoReleaser + ghcr.io image) and issue templates
