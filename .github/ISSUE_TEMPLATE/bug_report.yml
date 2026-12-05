@@ -1,0 +1,63 @@
+name: Bug report
+description: Something in Foldstow does not work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug.
+        **Security issue?** Do not file it here; see SECURITY.md and use private vulnerability reporting.
+        Please remove personal file names, paths and IP addresses from logs and screenshots.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open a folder with ...
+        2. Click ...
+        3. See error ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Foldstow version
+      description: Output of `foldstow version`, or the image tag you run.
+      placeholder: "0.1.0 / ghcr.io/.../foldstow:0.1.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How do you run Foldstow?
+      options:
+        - Docker / Compose
+        - Release binary
+        - Built from source
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Server OS / architecture and browser
+      placeholder: "Debian 12 amd64, Safari 19 on macOS"
+  - type: textarea
+    id: config
+    attributes:
+      label: Relevant configuration
+      description: auth mode, sources (read-only?), reverse proxy, baseURL. Redact secrets.
+      render: yaml
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Server output around the problem, and any browser console errors.
+      render: text

@@ -1,0 +1,47 @@
+# Go
+/bin/
+/foldstow
+/foldstow.exe
+/dist/
+*.test
+*.out
+
+# Data
+/data/
+*.sqlite
+*.db
+
+# Node
+node_modules/
+web/dist/
+web/.vite/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+*.log
+
+# Local
+/config.local.yaml
+/.env
+.env.*
+*.pem
+*.key
+/THIRD_PARTY_NOTICES.txt
+
+# Built web UI (make web / vite build output). Only .gitkeep is tracked so
+# the Go embed always compiles; the server shows a placeholder page when
+# dist/index.html is absent.
+/internal/webui/dist/*
+!/internal/webui/dist/.gitkeep
+
+# Local editor and assistant tooling
+/.claude/
+
+# TypeScript incremental build info
+*.tsbuildinfo
+
+# Per-source trash and partial-upload folders (created at runtime)
+.foldstow-trash/
+.foldstow-uploads/

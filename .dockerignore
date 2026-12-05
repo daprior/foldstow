@@ -1,0 +1,26 @@
+# Keep the build context small and free of local state. Nothing here is
+# needed to build the image: the Dockerfile installs web dependencies and
+# builds the UI itself.
+.git
+.github
+.claude
+.DS_Store
+**/.DS_Store
+**/node_modules
+bin/
+dist/
+data/
+*.db
+*.sqlite
+.env
+.env.*
+*.pem
+*.key
+.foldstow-trash
+.foldstow-uploads
+/foldstow
+config.local.yaml
+internal/webui/dist/
+web/*.tsbuildinfo
+web/dist/
+web/.vite/

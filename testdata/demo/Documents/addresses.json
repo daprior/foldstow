@@ -1,0 +1,24 @@
+{
+  "contacts": [
+    {
+      "name": "Anna Larsen",
+      "city": "Aarhus",
+      "postalCode": "8000",
+      "phone": "+45 00 00 00 01"
+    },
+    {
+      "name": "Jonas Nielsen",
+      "city": "Odense",
+      "postalCode": "5000",
+      "phone": "+45 00 00 00 02"
+    },
+    {
+      "name": "Søren Ødegaard",
+      "city": "Ålborg",
+      "postalCode": "9000",
+      "phone": "+45 00 00 00 03"
+    }
+  ],
+  "updated": "2026-11-20T09:15:00+01:00",
+  "note": "Made-up contacts for the demo. The phone numbers are not real."
+}

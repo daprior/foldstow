@@ -1,0 +1,32 @@
+# Foldstow configuration. Pass with `foldstow serve --config config.yaml` or FOLDSTOW_CONFIG.
+# Flags and FOLDSTOW_* environment variables override anything set here.
+server:
+  port: 8080
+  address: 0.0.0.0
+  dataDir: ./data        # thumbnail cache and other state
+  # baseURL: /foldstow    # when served under a sub-path behind a reverse proxy
+  # trustedProxies:       # reverse proxies whose X-Forwarded-For / X-Real-IP Foldstow may trust
+  #   - 127.0.0.1         # (IPs or CIDRs; env FOLDSTOW_TRUSTED_PROXIES="127.0.0.1,10.0.0.0/8")
+  #   - 172.16.0.0/12
+
+auth:
+  mode: local            # local (users in <dataDir>/foldstow.db, default) | none (no login at all)
+  sessionDays: 30        # browser sessions slide; idle sessions expire after this many days
+  # allowPublicSetup: false  # first-run setup is only allowed from private networks (LAN, Tailscale, VPN)
+  #                          # unless this is true (env FOLDSTOW_ALLOW_PUBLIC_SETUP=1)
+  # admin:               # optional: create this admin at start-up if there are no users yet
+  #   username: admin    # (env: FOLDSTOW_ADMIN_USER / FOLDSTOW_ADMIN_PASSWORD)
+  #   password: change-me
+
+trash:
+  enabled: true          # deletes move to <source>/.foldstow-trash instead of being permanent
+  retentionDays: 30      # purge trashed items after this many days; 0 keeps them forever (env: FOLDSTOW_TRASH_DAYS)
+
+sources:
+  - name: Files
+    path: /srv/files
+  - name: Photos
+    path: /mnt/photos
+    readOnly: true
+  - name: Holiday photos   # id becomes "holiday-photos"
+    path: /srv/holiday

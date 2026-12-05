@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/daprior/foldstow/security/advisories/new
+    about: Please report security issues privately, never in a public issue.
+  - name: Questions and ideas
+    url: https://github.com/daprior/foldstow/discussions
+    about: Ask questions and share setups in Discussions (enable it in the repo settings first).

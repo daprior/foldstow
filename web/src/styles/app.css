@@ -1,0 +1,498 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------------------------------------------------------------------------
+   Foldstow design tokens
+   Restrained palette: slightly cool neutrals, one accent (Foldstow blue).
+   Light and dark are equal citizens; both are tuned by hand, not inverted.
+--------------------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+
+  --app: oklch(96.4% 0.004 250);          /* window ground */
+  --panel: oklch(96.4% 0.004 250);        /* sidebar sits on the window ground */
+  --surface: oklch(100% 0 0);             /* content ground */
+  --surface-2: oklch(98.2% 0.003 250);    /* hover rows, inputs */
+  --surface-3: oklch(94.5% 0.006 250);    /* pressed, segmented control track */
+  --overlay: oklch(100% 0 0 / 0.78);      /* toolbar over scrolling content */
+
+  --ink: oklch(21% 0.012 262);
+  --ink-2: oklch(46% 0.014 262);
+  --ink-3: oklch(62% 0.012 262);
+  --ink-4: oklch(78% 0.01 262);
+
+  --line: oklch(20% 0.02 262 / 0.09);
+  --line-strong: oklch(20% 0.02 262 / 0.15);
+
+  --accent: oklch(53% 0.205 262);
+  --accent-hover: oklch(48% 0.21 262);
+  --accent-ink: oklch(100% 0 0);
+  --accent-soft: oklch(94% 0.035 262);
+  --accent-selection: oklch(53% 0.205 262 / 0.13);
+  --accent-ring: oklch(53% 0.205 262 / 0.45);
+
+  --danger: oklch(56% 0.2 25);
+  --danger-soft: oklch(95% 0.03 25);
+  --success: oklch(60% 0.16 150);
+  --warning: oklch(72% 0.16 70);
+
+  --folder-a: oklch(80% 0.09 235);
+  --folder-b: oklch(70% 0.13 240);
+  --folder-tab: oklch(62% 0.15 245);
+
+  /* Document pages stay paper-white in both themes, like Finder. */
+  --doc-a: oklch(99.5% 0 0);
+  --doc-b: oklch(96.5% 0.004 250);
+  --doc-fold: oklch(92% 0.006 250);
+  --doc-stroke: oklch(20% 0.02 262 / 0.16);
+
+  --shadow-sm: 0 1px 2px oklch(20% 0.02 262 / 0.08), 0 1px 1px oklch(20% 0.02 262 / 0.04);
+  --shadow-md: 0 2px 6px oklch(20% 0.02 262 / 0.08), 0 12px 32px -12px oklch(20% 0.02 262 / 0.18);
+  --shadow-lg: 0 8px 20px oklch(20% 0.02 262 / 0.12), 0 32px 80px -24px oklch(20% 0.02 262 / 0.3);
+  --shadow-pop: 0 0 0 1px var(--line), 0 6px 16px oklch(20% 0.02 262 / 0.1), 0 20px 48px -16px oklch(20% 0.02 262 / 0.25);
+
+  --radius-xs: 5px;
+  --radius-sm: 7px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: linear(0, 0.006, 0.025 2.8%, 0.101 6.1%, 0.539 18.9%, 0.721 25.3%, 0.849 31.5%, 0.937 38.1%, 0.968 41.8%, 0.991 45.7%, 1.006 50.1%, 1.015 55%, 1.017 63.9%, 1.001);
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* Near-black, faintly cool. Depth comes from small lightness steps and hairlines, not from gray boxes. */
+  --app: oklch(13.2% 0.006 268);          /* window ground and sidebar */
+  --panel: oklch(13.2% 0.006 268);        /* sidebar sits on the ground, the content is the raised sheet */
+  --surface: oklch(16.2% 0.007 268);      /* the content sheet */
+  --surface-2: oklch(18.6% 0.008 268);    /* hover rows, inputs */
+  --surface-3: oklch(21.5% 0.009 268);    /* pressed, segmented track, selected well */
+  --overlay: oklch(16.2% 0.007 268 / 0.72);
+
+  --ink: oklch(96% 0.004 268);
+  --ink-2: oklch(74% 0.01 268);
+  --ink-3: oklch(58% 0.012 268);
+  --ink-4: oklch(40% 0.012 268);
+
+  /* Hairlines are light at low alpha so they read the same on every dark step. */
+  --line: oklch(100% 0 0 / 0.075);
+  --line-strong: oklch(100% 0 0 / 0.13);
+
+  --accent: oklch(64% 0.165 264);
+  --accent-hover: oklch(69% 0.155 264);
+  --accent-ink: oklch(100% 0 0);
+  --accent-soft: oklch(64% 0.165 264 / 0.16);
+  --accent-selection: oklch(64% 0.165 264 / 0.24);
+  --accent-ring: oklch(64% 0.165 264 / 0.55);
+
+  --danger: oklch(68% 0.19 25);
+  --danger-soft: oklch(68% 0.19 25 / 0.14);
+  --success: oklch(72% 0.15 155);
+  --warning: oklch(80% 0.14 75);
+
+  --folder-a: oklch(74% 0.1 238);
+  --folder-b: oklch(63% 0.13 244);
+  --folder-tab: oklch(55% 0.14 248);
+
+  --doc-a: oklch(95% 0.004 260);
+  --doc-b: oklch(87% 0.008 260);
+  --doc-fold: oklch(80% 0.01 260);
+  --doc-stroke: oklch(100% 0 0 / 0.18);
+
+  --shadow-sm: 0 1px 2px oklch(0% 0 0 / 0.5), 0 0 0 0.5px oklch(0% 0 0 / 0.4);
+  --shadow-md: 0 2px 8px oklch(0% 0 0 / 0.45), 0 16px 40px -16px oklch(0% 0 0 / 0.7);
+  --shadow-lg: 0 10px 24px oklch(0% 0 0 / 0.5), 0 40px 100px -24px oklch(0% 0 0 / 0.8);
+  --shadow-pop: 0 0 0 1px var(--line-strong), inset 0 1px 0 oklch(100% 0 0 / 0.05), 0 8px 20px oklch(0% 0 0 / 0.5), 0 24px 56px -16px oklch(0% 0 0 / 0.7);
+}
+
+@theme inline {
+  --color-app: var(--app);
+  --color-panel: var(--panel);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-overlay: var(--overlay);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-ink-4: var(--ink-4);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-selection: var(--accent-selection);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-pop: var(--shadow-pop);
+
+  --radius-xs: var(--radius-xs);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", ui-sans-serif, system-ui, "Segoe UI Variable", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --text-2xs: 10.5px;
+  --text-2xs--line-height: 14px;
+  --text-xs: 11.5px;
+  --text-xs--line-height: 15px;
+  --text-sm: 13px;
+  --text-sm--line-height: 18px;
+  --text-base: 14px;
+  --text-base--line-height: 20px;
+  --text-lg: 16px;
+  --text-lg--line-height: 22px;
+  --text-xl: 20px;
+  --text-xl--line-height: 26px;
+  --text-2xl: 26px;
+  --text-2xl--line-height: 32px;
+
+  --ease-out: var(--ease-out);
+  --ease-spring: var(--ease-spring);
+}
+
+/* ---------------------------------------------------------------------------
+   Base
+--------------------------------------------------------------------------- */
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--app);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "cv05", "cv08", "ss01";
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: var(--accent-selection);
+  color: var(--ink);
+}
+
+input, textarea, [contenteditable], .selectable {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+input, button, textarea, select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: default;
+}
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-ring);
+  outline-offset: 1px;
+  border-radius: var(--radius-xs);
+}
+
+h1, h2, h3 {
+  letter-spacing: -0.015em;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Scrollbars that belong to the palette. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink-4) transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: color-mix(in oklch, var(--ink-4) 70%, transparent);
+  border: 3px solid transparent;
+  border-radius: 10px;
+  background-clip: padding-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-3);
+  background-clip: padding-box;
+  border: 3px solid transparent;
+}
+*::-webkit-scrollbar-track,
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Only show the hover scrollbar while scrolling or hovering the pane. */
+.scroll-quiet {
+  scrollbar-color: transparent transparent;
+}
+.scroll-quiet:hover,
+.scroll-quiet:focus-within {
+  scrollbar-color: var(--ink-4) transparent;
+}
+.scroll-quiet::-webkit-scrollbar-thumb {
+  background: transparent;
+}
+.scroll-quiet:hover::-webkit-scrollbar-thumb {
+  background: color-mix(in oklch, var(--ink-4) 70%, transparent);
+  background-clip: padding-box;
+}
+
+/* ---------------------------------------------------------------------------
+   Shared component recipes
+--------------------------------------------------------------------------- */
+/* The selected thumb of a segmented control: a lifted chip in light, a lit chip in dark. */
+@utility seg-thumb {
+  background: var(--surface);
+  box-shadow: 0 0 0 0.5px oklch(0% 0 0 / 0.06), 0 1px 2px oklch(0% 0 0 / 0.12);
+}
+.dark .seg-thumb {
+  background: oklch(100% 0 0 / 0.11);
+  box-shadow: inset 0 0.5px 0 oklch(100% 0 0 / 0.1), 0 1px 2px oklch(0% 0 0 / 0.4);
+}
+
+/* The raised content sheet that sits inset on the window ground. */
+@utility sheet {
+  background: var(--surface);
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px var(--line), 0 1px 2px oklch(0% 0 0 / 0.06), 0 8px 24px -12px oklch(0% 0 0 / 0.18);
+  overflow: hidden;
+}
+.dark .sheet {
+  box-shadow: 0 0 0 1px var(--line), inset 0 1px 0 oklch(100% 0 0 / 0.035), 0 12px 32px -16px oklch(0% 0 0 / 0.8);
+}
+
+@utility glass {
+  background: var(--overlay);
+  -webkit-backdrop-filter: saturate(1.6) blur(18px);
+  backdrop-filter: saturate(1.6) blur(18px);
+}
+
+@utility hairline-b {
+  box-shadow: inset 0 -1px 0 var(--line);
+}
+@utility hairline-t {
+  box-shadow: inset 0 1px 0 var(--line);
+}
+@utility hairline-r {
+  box-shadow: inset -1px 0 0 var(--line);
+}
+@utility hairline-l {
+  box-shadow: inset 1px 0 0 var(--line);
+}
+
+/* Component recipes live in the components layer so utilities (e.g. max-md:hidden) can override them. */
+@layer components {
+/* Toolbar icon button */
+.tb {
+  @apply inline-flex h-7 min-w-7 items-center justify-center gap-1.5 rounded-[var(--radius-sm)] px-1.5 text-ink-2 transition-[background-color,color,transform] duration-150;
+}
+.tb:hover {
+  @apply bg-surface-3 text-ink;
+}
+.tb:active {
+  @apply scale-[0.97] bg-surface-3;
+}
+.tb[data-active="true"],
+.tb[aria-pressed="true"] {
+  @apply bg-surface-3 text-ink shadow-sm;
+}
+.tb:disabled {
+  @apply pointer-events-none text-ink-4;
+}
+
+/* Primary and secondary buttons */
+.btn {
+  @apply inline-flex h-8 items-center justify-center gap-1.5 rounded-[var(--radius-sm)] px-3 text-sm font-medium transition-[background-color,color,box-shadow,transform] duration-150 select-none;
+}
+.btn:active {
+  transform: scale(0.98);
+}
+.btn-primary {
+  @apply bg-accent text-accent-ink shadow-sm;
+}
+.btn-primary:hover {
+  @apply bg-accent-hover;
+}
+.btn-secondary {
+  @apply bg-surface text-ink shadow-sm;
+  box-shadow: 0 0 0 1px var(--line), var(--shadow-sm);
+}
+.dark .btn-secondary {
+  background: oklch(100% 0 0 / 0.06);
+  box-shadow: 0 0 0 1px var(--line), inset 0 0.5px 0 oklch(100% 0 0 / 0.06);
+}
+.dark .btn-secondary:hover {
+  background: oklch(100% 0 0 / 0.09);
+}
+.btn-secondary:hover {
+  @apply bg-surface-2;
+}
+.btn-danger {
+  @apply bg-danger text-white shadow-sm;
+}
+.btn-danger:hover {
+  filter: brightness(1.08);
+}
+.btn-ghost {
+  @apply text-ink-2;
+}
+.btn-ghost:hover {
+  @apply bg-surface-3 text-ink;
+}
+.btn:disabled {
+  @apply pointer-events-none opacity-50;
+}
+
+/* Text input */
+.field {
+  @apply h-8 w-full rounded-[var(--radius-sm)] bg-surface px-2.5 text-sm text-ink placeholder:text-ink-3 transition-[box-shadow] duration-150;
+  box-shadow: 0 0 0 1px var(--line), inset 0 1px 1px oklch(20% 0.02 262 / 0.04);
+}
+.field:focus {
+  box-shadow: 0 0 0 1px var(--accent), 0 0 0 4px var(--accent-ring);
+}
+
+/* Menu surface (context menu, dropdown, popover) */
+.menu {
+  @apply min-w-[200px] rounded-[var(--radius-md)] p-1 text-sm;
+  background: color-mix(in oklch, var(--surface) 90%, transparent);
+  -webkit-backdrop-filter: saturate(1.5) blur(20px);
+  backdrop-filter: saturate(1.5) blur(20px);
+  box-shadow: var(--shadow-pop);
+  animation: menu-in 160ms var(--ease-out);
+  transform-origin: var(--radix-context-menu-content-transform-origin, var(--radix-dropdown-menu-content-transform-origin, top));
+}
+.menu-item {
+  @apply relative flex h-7 cursor-default items-center gap-2 rounded-[var(--radius-xs)] px-2 text-ink outline-none select-none;
+}
+.menu-item[data-highlighted] {
+  @apply bg-accent text-accent-ink;
+}
+.menu-item[data-disabled] {
+  @apply text-ink-4;
+}
+.menu-item[data-highlighted] .menu-hint {
+  color: color-mix(in oklch, var(--accent-ink) 75%, transparent);
+}
+.menu-hint {
+  @apply ml-auto pl-6 text-xs text-ink-3;
+}
+.menu-sep {
+  @apply mx-2 my-1 h-px bg-line;
+}
+.menu-item.danger {
+  @apply text-danger;
+}
+.menu-item.danger[data-highlighted] {
+  @apply bg-danger text-white;
+}
+
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(-2px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Skeleton shimmer */
+.skeleton {
+  @apply rounded-[var(--radius-xs)];
+  background: linear-gradient(90deg, var(--surface-3) 0%, var(--surface-2) 40%, var(--surface-3) 80%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+@keyframes shimmer {
+  to { background-position: -200% 0; }
+}
+
+/* Marquee selection rectangle */
+.marquee {
+  @apply pointer-events-none absolute rounded-[3px];
+  background: var(--accent-selection);
+  box-shadow: 0 0 0 1px var(--accent-ring);
+}
+
+/* Prose for markdown previews */
+.prose-foldstow {
+  contain: layout paint;
+  isolation: isolate;
+  overflow-wrap: anywhere;
+  @apply max-w-[72ch] text-base leading-relaxed text-ink;
+}
+.prose-foldstow h1 { @apply mt-6 mb-3 text-2xl font-semibold tracking-tight; }
+.prose-foldstow h2 { @apply mt-6 mb-2 text-xl font-semibold tracking-tight; }
+.prose-foldstow h3 { @apply mt-5 mb-2 text-lg font-semibold; }
+.prose-foldstow p { @apply my-3; }
+.prose-foldstow a { @apply text-accent underline underline-offset-2; }
+.prose-foldstow code { @apply rounded-[4px] bg-surface-3 px-1 py-0.5 font-mono text-[0.9em]; }
+.prose-foldstow pre { @apply my-4 overflow-auto rounded-[var(--radius-md)] bg-surface-3 p-4 font-mono text-sm; }
+.prose-foldstow pre code { @apply bg-transparent p-0; }
+.prose-foldstow ul { @apply my-3 list-disc pl-6; }
+.prose-foldstow ol { @apply my-3 list-decimal pl-6; }
+.prose-foldstow li { @apply my-1; }
+.prose-foldstow blockquote { @apply my-4 border-l-2 border-line-strong pl-4 text-ink-2; }
+.prose-foldstow hr { @apply my-6 border-line; }
+.prose-foldstow table { @apply my-4 w-full border-collapse text-sm; }
+.prose-foldstow th, .prose-foldstow td { @apply border border-line px-3 py-1.5 text-left; }
+.prose-foldstow th { @apply bg-surface-2 font-medium; }
+.prose-foldstow img { @apply my-4 max-w-full rounded-[var(--radius-md)]; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,17 @@
+Meeting notes - 2026-11-18
+Attendees: Alex, Sam, Jonas
+
+Agenda
+1. Status on the NAS migration
+2. Backup retention policy
+3. Holiday schedule
+
+Decisions
+- Keep 30 daily snapshots, 12 monthly.
+- Jonas takes over monitoring during week 51-52.
+- Next meeting: 2026-12-09, 10:00.
+
+Action items
+[ ] Sam: document the restore procedure
+[ ] Alex: test restore from the November snapshot
+[x] Jonas: order the replacement disk

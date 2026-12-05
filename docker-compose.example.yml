@@ -1,0 +1,21 @@
+services:
+  foldstow:
+    image: ghcr.io/daprior/foldstow:stable
+    # build: .
+    container_name: foldstow
+    restart: unless-stopped
+    # Foldstow runs as uid:gid 1000:1000 inside the container. If your files are owned by
+    # another user, match it here (e.g. "1001:1001") so uploads and the trash work.
+    # user: "1000:1000"
+    ports:
+      - "8080:8080"
+    environment:
+      TZ: Europe/Copenhagen
+      FOLDSTOW_DATA_DIR: /data
+      # Sources default to /files when nothing else is configured.
+      # To serve several folders, mount them and list them here:
+      # FOLDSTOW_SOURCES: "Files=/files;Photos=/photos:ro"
+    volumes:
+      - ./files:/files
+      - ./data:/data
+      # - /mnt/photos:/photos:ro
