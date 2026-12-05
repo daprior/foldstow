@@ -15,7 +15,7 @@
     "@tanstack/react-virtual": "^3.13.0",
     "clsx": "^2.1.1",
     "dompurify": "^3.2.6",
-    "lucide-react": "^0.560.0",
+    "lucide-react": "^1.86.0",
     "marked": "^16.0.0",
     "motion": "^12.23.0",
     "radix-ui": "^1.4.3",
