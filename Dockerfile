@@ -2,7 +2,7 @@
 
 # ---- Stage 1: web UI -------------------------------------------------------
 # Build stages run on the builder's native platform and cross-compile; only the runtime image is per-target.
-FROM --platform=$BUILDPLATFORM node:22-alpine AS web
+FROM --platform=$BUILDPLATFORM node:25-alpine AS web
 WORKDIR /src/web
 RUN corepack enable
 COPY web/package.json web/pnpm-lock.yaml* ./
