@@ -311,6 +311,12 @@ func (s *Source) prepareDest(srcAbs, destRel string, overwrite bool) (string, er
 	if strings.HasPrefix(destAbs, srcAbs+string(filepath.Separator)) {
 		return "", fmt.Errorf("%w: cannot move or copy a directory into itself", ErrBadRequest)
 	}
+	// The reverse: the destination is an ancestor of the source. With
+	// overwrite the destination is removed first, which would take the
+	// source with it.
+	if strings.HasPrefix(srcAbs, destAbs+string(filepath.Separator)) {
+		return "", fmt.Errorf("%w: cannot replace a folder with something inside it", ErrBadRequest)
+	}
 	if _, err := os.Lstat(destAbs); err == nil {
 		if !overwrite {
 			return "", ErrExists
