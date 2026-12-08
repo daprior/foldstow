@@ -317,6 +317,19 @@ func (s *Source) prepareDest(srcAbs, destRel string, overwrite bool) (string, er
 	if strings.HasPrefix(srcAbs, destAbs+string(filepath.Separator)) {
 		return "", fmt.Errorf("%w: cannot replace a folder with something inside it", ErrBadRequest)
 	}
+	// The same folder can go by another name (case-insensitive filesystems,
+	// Unicode normalisation, a bind mount), so compare identity as well.
+	// Only directories: two names for one file may be hard links.
+	if di, err := os.Stat(destAbs); err == nil && di.IsDir() {
+		for p := srcAbs; ; p = filepath.Dir(p) {
+			if pi, err := os.Stat(p); err == nil && os.SameFile(pi, di) {
+				return "", fmt.Errorf("%w: cannot replace a folder with itself or something inside it", ErrBadRequest)
+			}
+			if p == s.Root || p == filepath.Dir(p) {
+				break
+			}
+		}
+	}
 	if _, err := os.Lstat(destAbs); err == nil {
 		if !overwrite {
 			return "", ErrExists
