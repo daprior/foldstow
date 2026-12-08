@@ -243,6 +243,42 @@ func TestMoveAndCopy(t *testing.T) {
 	}
 }
 
+// Overwriting an ancestor of the source used to remove the destination
+// first, and the source with it.
+func TestMoveCopyOntoAncestor(t *testing.T) {
+	ops := map[string]func(*Source, string, string, bool) (string, error){
+		"move": (*Source).Move,
+		"copy": (*Source).Copy,
+	}
+	for name, op := range ops {
+		root := t.TempDir()
+		keep := filepath.Join(root, "a", "b", "keep.txt")
+		sibling := filepath.Join(root, "a", "other.txt")
+		if err := os.MkdirAll(filepath.Dir(keep), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		for _, p := range []string{keep, sibling} {
+			if err := os.WriteFile(p, []byte("x"), 0o644); err != nil {
+				t.Fatal(err)
+			}
+		}
+		s, err := New("s", "S", root, false)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, src := range []string{"a/b", "a/b/keep.txt"} {
+			if _, err := op(s, src, "a", true); !errors.Is(err, ErrBadRequest) {
+				t.Errorf("%s %s onto ancestor: want ErrBadRequest, got %v", name, src, err)
+			}
+		}
+		for _, p := range []string{keep, sibling} {
+			if _, err := os.Stat(p); err != nil {
+				t.Errorf("%s onto ancestor destroyed %s: %v", name, p, err)
+			}
+		}
+	}
+}
+
 func TestDelete(t *testing.T) {
 	s, root, outside := newTestSource(t)
 	if err := s.Delete(""); !errors.Is(err, ErrForbidden) {
